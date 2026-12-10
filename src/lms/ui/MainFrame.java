@@ -12,6 +12,12 @@ public class MainFrame extends JFrame {
     private final Library library;
     private final DefaultTableModel tableModel;
 
+    private final JTextField idField = new JTextField(12);
+    private final JTextField titleField = new JTextField(12);
+    private final JTextField detailField = new JTextField(12);
+    private final JComboBox<String> typeBox = new JComboBox<>(new String[]{"Book", "DVD", "Magazine"});
+    private final JButton addButton = new JButton("Add Item");
+
     public MainFrame(Library library) {
         super("Library Management System");
         this.library = library;
@@ -24,7 +30,25 @@ public class MainFrame extends JFrame {
         table.getColumnModel().getColumn(3).setPreferredWidth(140);
         table.getColumnModel().getColumn(4).setPreferredWidth(190);
 
+        JPanel form = new JPanel(new GridLayout(0, 2, 6, 8));
+        form.setBorder(BorderFactory.createTitledBorder("New item"));
+        form.add(new JLabel("Type:"));
+        form.add(typeBox);
+        form.add(new JLabel("ID:"));
+        form.add(idField);
+        form.add(new JLabel("Title:"));
+        form.add(titleField);
+        form.add(new JLabel("Detail:"));
+        form.add(detailField);
+        form.add(new JLabel(""));
+        form.add(addButton);
+
+        JPanel west = new JPanel(new BorderLayout());
+        west.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 4));
+        west.add(form, BorderLayout.NORTH);
+
         setLayout(new BorderLayout());
+        add(west, BorderLayout.WEST);
         add(new JScrollPane(table), BorderLayout.CENTER);
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
