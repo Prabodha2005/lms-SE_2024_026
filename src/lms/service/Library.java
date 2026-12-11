@@ -80,6 +80,16 @@ public class Library {
         );
     }
 
+    // Check whether an item with this ID already exists
+    public boolean hasItem(String id) {
+        for (LibraryItem item : items) {
+            if (item.getId().equals(id)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Borrow an item using item ID and member ID
     public void borrowItem(String itemId, String memberId) throws ItemNotAvailableException {
 
