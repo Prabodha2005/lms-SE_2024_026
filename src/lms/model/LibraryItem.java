@@ -30,6 +30,10 @@ public abstract class LibraryItem implements Loanable {
         return isBorrowed;
     }
 
+    public Member getBorrower() {
+        return borrower;
+    }
+
     // Setters
     public void setId(String id) {
         if (id == null || id.isBlank()) {
@@ -69,8 +73,6 @@ public abstract class LibraryItem implements Loanable {
         setBorrowed(true);
         borrower = member;
         member.incrementBorrowedCount();
-
-        System.out.println(title + " loaned to " + member.getName());
     }
 
     // Return an item
@@ -86,8 +88,6 @@ public abstract class LibraryItem implements Loanable {
         setBorrowed(false);
         borrower.decrementBorrowedCount();
         borrower = null;
-
-        System.out.println(title + " returned.");
     }
 
     // Abstract late fee calculation
