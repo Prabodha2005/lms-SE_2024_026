@@ -1,12 +1,13 @@
 package lms.ui;
 
+import lms.exception.ItemNotAvailableException;
+import lms.exception.MemberNotFoundException;
 import lms.model.*;
 import lms.service.LibraryController;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-
 
 public class MainFrame extends JFrame {
 
@@ -77,12 +78,86 @@ public class MainFrame extends JFrame {
         add(new JScrollPane(table), BorderLayout.CENTER);
         add(south, BorderLayout.SOUTH);
 
+        wireEvents();
+
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(920, 460);
         setLocationRelativeTo(null);
 
         loadMembers();
         refreshTable();
+    }
+
+
+    private void wireEvents() {
+        addButton.addActionListener(e -> onAdd());
+        borrowButton.addActionListener(e -> onBorrow());
+        returnButton.addActionListener(e -> onReturn());
+    }
+
+    private void onAdd() {
+        try {
+            controller.addItem(
+                    (String) typeBox.getSelectedItem(),
+                    idField.getText().trim(),
+                    titleField.getText(),
+                    detailField.getText()
+            );
+            setStatus("Added " + titleField.getText().trim());
+            idField.setText("");
+            titleField.setText("");
+            detailField.setText("");
+            refreshTable();
+        } catch (IllegalArgumentException ex) {
+            showError("Cannot add item", ex.getMessage());
+        }
+    }
+
+    private void onBorrow() {
+        String itemId = selectedItemId();
+        if (itemId == null) return;
+        String memberId = ((String) memberBox.getSelectedItem()).split(" - ")[0];
+        try {
+            controller.borrow(itemId, memberId);
+            setStatus(itemId + " borrowed by " + memberId);
+            refreshTable();
+        } catch (ItemNotAvailableException ex) {
+            showError("Cannot borrow", ex.getMessage());
+        } catch (MemberNotFoundException ex) {
+            showError("Unknown member", ex.getMessage());
+        }
+    }
+
+    private void onReturn() {
+        String itemId = selectedItemId();
+        if (itemId == null) return;
+        try {
+            controller.giveBack(itemId);
+            setStatus(itemId + " returned");
+            refreshTable();
+        } catch (ItemNotAvailableException ex) {
+            showError("Cannot return", ex.getMessage());
+        }
+    }
+
+
+    private String selectedItemId() {
+        int row = table.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Select a row in the table first.",
+                    "Nothing selected", JOptionPane.INFORMATION_MESSAGE);
+            return null;
+        }
+        return (String) tableModel.getValueAt(row, 0);
+    }
+
+    private void showError(String title, String message) {
+        JOptionPane.showMessageDialog(this, message, title, JOptionPane.WARNING_MESSAGE);
+        setStatus(title + ": " + message);
+    }
+
+    private void setStatus(String text) {
+        statusLabel.setText(" " + text);
     }
 
     private void loadMembers() {
