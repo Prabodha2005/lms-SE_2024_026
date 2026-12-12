@@ -141,4 +141,13 @@ public class Library {
                 .sorted(Comparator.comparing(LibraryItem::getTitle))
                 .toList();
     }
+
+    public List<String> borrowedBookTitles() {
+        return items.findAll().stream()
+                .filter(LibraryItem::isBorrowed)
+                .filter(Book.class::isInstance)
+                .map(LibraryItem::getTitle)
+                .sorted()
+                .toList();
+    }
 }

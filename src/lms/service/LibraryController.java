@@ -47,6 +47,10 @@ public class LibraryController {
         StringBuilder sb = new StringBuilder("Items currently on loan:\n");
         counts.forEach((name, n) -> sb.append("  ").append(name).append(": ").append(n).append('\n'));
         sb.append("\nAvailable: ").append(library.availableItems().size());
+
+        List<String> borrowedBooks = library.borrowedBookTitles();
+        sb.append("\n\nBorrowed books (A-Z): ");
+        sb.append(borrowedBooks.isEmpty() ? "None" : String.join(", ", borrowedBooks));
         return sb.toString();
     }
 
