@@ -10,8 +10,12 @@ import lms.model.Member;
 import lms.model.Reservable;
 
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 public class Library {
 
@@ -116,5 +120,25 @@ public class Library {
 
     public List<Member> getMembers() {
         return members.findAll();
+    }
+
+    public List<LibraryItem> search(String text) {
+        String q = text.trim().toLowerCase();
+        return items.search(i -> i.getTitle().toLowerCase().contains(q)
+                || i.getId().toLowerCase().contains(q)
+                || (i instanceof Book b && b.getAuthor().toLowerCase().contains(q)));
+    }
+
+    public Map<String, Long> loansPerMember() {
+        return items.findAll().stream()
+                .filter(LibraryItem::isBorrowed)
+                .collect(Collectors.groupingBy(i -> i.getBorrower().getName(), TreeMap::new, Collectors.counting()));
+    }
+
+    public List<LibraryItem> availableItems() {
+        return items.findAll().stream()
+                .filter(i -> !i.isBorrowed())
+                .sorted(Comparator.comparing(LibraryItem::getTitle))
+                .toList();
     }
 }
