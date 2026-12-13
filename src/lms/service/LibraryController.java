@@ -11,7 +11,6 @@ public class LibraryController {
         this.library = library;
     }
 
-    /** Builds the right kind of item from raw text. Throws IllegalArgumentException on bad input. */
     public void addItem(String type, String id, String title, String detail) {
         if (library.hasItem(id)) {
             throw new IllegalArgumentException("An item with id '" + id + "' already exists");
@@ -34,6 +33,25 @@ public class LibraryController {
 
     public List<LibraryItem> getItems() {
         return library.getItems();
+    }
+
+    public List<LibraryItem> search(String text) {
+        return (text == null || text.isBlank()) ? library.getItems() : library.search(text);
+    }
+
+    public String loanReport() {
+        var counts = library.loansPerMember();
+        if (counts.isEmpty()) {
+            return "No items are currently on loan.";
+        }
+        StringBuilder sb = new StringBuilder("Items currently on loan:\n");
+        counts.forEach((name, n) -> sb.append("  ").append(name).append(": ").append(n).append('\n'));
+        sb.append("\nAvailable: ").append(library.availableItems().size());
+
+        List<String> borrowedBooks = library.borrowedBookTitles();
+        sb.append("\n\nBorrowed books (A-Z): ");
+        sb.append(borrowedBooks.isEmpty() ? "None" : String.join(", ", borrowedBooks));
+        return sb.toString();
     }
 
     public List<Member> getMembers() {
