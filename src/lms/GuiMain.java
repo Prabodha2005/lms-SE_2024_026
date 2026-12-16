@@ -1,6 +1,9 @@
 package lms;
 
-import lms.dao.*;
+import lms.dao.Database;
+import lms.dao.ItemDAO;
+import lms.dao.LoanDAO;
+import lms.dao.MemberDAO;
 import lms.model.*;
 import lms.service.Library;
 import lms.service.LibraryController;

@@ -2,12 +2,7 @@ package lms.service;
 
 import lms.exception.ItemNotAvailableException;
 import lms.exception.MemberNotFoundException;
-import lms.model.Book;
-import lms.model.DVD;
-import lms.model.LibraryItem;
-import lms.model.Loanable;
-import lms.model.Member;
-import lms.model.Reservable;
+import lms.model.*;
 
 import java.util.*;
 import java.util.stream.Collectors;
