@@ -2,12 +2,7 @@ package lms;
 
 import lms.exception.ItemNotAvailableException;
 import lms.exception.MemberNotFoundException;
-import lms.model.Book;
-import lms.model.DVD;
-import lms.model.Magazine;
-import lms.model.LibraryItem;
-import lms.model.Student;
-import lms.model.Staff;
+import lms.model.*;
 import lms.service.Library;
 
 public class Main {

@@ -1,9 +1,15 @@
 package lms.dao;
 
 import lms.exception.DataAccessException;
-import lms.model.*;
+import lms.model.Book;
+import lms.model.DVD;
+import lms.model.LibraryItem;
+import lms.model.Magazine;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 

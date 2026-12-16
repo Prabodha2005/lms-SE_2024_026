@@ -2,8 +2,12 @@ package lms.dao;
 
 import lms.exception.DataAccessException;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -74,5 +78,20 @@ public class LoanDAO {
             throw new DataAccessException("Could not read loan history", e);
         }
         return rows;
+    }
+    public int countOverdue(int days) {
+        String cutoff = LocalDateTime.now()
+                .minusDays(days)
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        String sql = "SELECT COUNT(*) FROM loans WHERE returned_at IS NULL AND borrowed_at < ?";
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, cutoff);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Could not count overdue loans", e);
+        }
     }
 }

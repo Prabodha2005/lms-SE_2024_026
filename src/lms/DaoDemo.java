@@ -1,8 +1,13 @@
 package lms;
 
-import lms.dao.*;
+import lms.dao.Database;
+import lms.dao.ItemDAO;
+import lms.dao.LoanDAO;
+import lms.dao.MemberDAO;
 import lms.exception.DataAccessException;
-import lms.model.*;
+import lms.model.Book;
+import lms.model.DVD;
+import lms.model.Student;
 
 public class DaoDemo {
     public static void main(String[] args) {
