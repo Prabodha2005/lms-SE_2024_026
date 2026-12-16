@@ -25,6 +25,8 @@ public class MainFrame extends JFrame {
     private final JButton newMemberButton = new JButton("New Member...");
     private final JButton reportButton = new JButton("Loan Report");
     private final JButton historyButton = new JButton("Loan History");
+    private final JButton importButton = new JButton("Import Sample Books");
+    private final JProgressBar progressBar = new JProgressBar(0, 100);
     private final JButton borrowButton = new JButton("Borrow");
     private final JButton returnButton = new JButton("Return");
     private final JTextField searchField = new JTextField(16);
@@ -63,6 +65,7 @@ public class MainFrame extends JFrame {
         libraryPanel.add(newMemberButton);
         libraryPanel.add(reportButton);
         libraryPanel.add(historyButton);
+        libraryPanel.add(importButton);
 
         JPanel westStack = new JPanel(new BorderLayout(0, 10));
         westStack.add(form, BorderLayout.NORTH);
@@ -91,8 +94,11 @@ public class MainFrame extends JFrame {
         buttons.add(borrowButton);
         buttons.add(returnButton);
 
+        progressBar.setStringPainted(true);
+        progressBar.setVisible(false);
         JPanel middle = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 6));
         middle.add(overdueLabel);
+        middle.add(progressBar);
 
         JPanel south = new JPanel(new BorderLayout());
         south.add(statusLabel, BorderLayout.WEST);
@@ -128,6 +134,7 @@ public class MainFrame extends JFrame {
         searchField.addActionListener(e -> refreshTable());
         reportButton.addActionListener(e -> onReport());
         historyButton.addActionListener(e -> onHistory());
+        importButton.addActionListener(e -> onImport());
     }
 
     private void onAdd() {
@@ -175,6 +182,18 @@ public class MainFrame extends JFrame {
         } catch (IllegalArgumentException | DataAccessException ex) {
             showError("Cannot add member", ex.getMessage());
         }
+    }
+
+    private void onImport() {
+        importButton.setEnabled(false);
+        progressBar.setValue(0);
+        progressBar.setString(null);
+        progressBar.setVisible(true);
+        new ImportWorker(controller, progressBar, () -> {
+            importButton.setEnabled(true);
+            refreshTable();
+            setStatus("Import finished");
+        }).execute();
     }
 
     private void onBorrow() {
