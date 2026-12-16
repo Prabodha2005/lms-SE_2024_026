@@ -12,3 +12,13 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Dependencies
+lib/
+*.jar
+
+# SQLite database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
