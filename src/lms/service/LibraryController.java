@@ -113,4 +113,16 @@ public class LibraryController {
             throw new IllegalArgumentException(label + " must be a whole number");
         }
     }
+
+    public static int loanDays() {
+        try {
+            return Integer.parseInt(System.getProperty("lms.loan.days", "14"));
+        } catch (NumberFormatException e) {
+            return 14;
+        }
+    }
+
+    public int countOverdue() {
+        return loanDAO.countOverdue(loanDays());
+    }
 }
