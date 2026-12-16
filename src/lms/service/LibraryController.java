@@ -37,7 +37,7 @@ public class LibraryController {
         }
     }
 
-    public void addItem(String type, String id, String title, String detail) {
+    public synchronized void addItem(String type, String id, String title, String detail) {
         if (library.hasItem(id)) {
             throw new IllegalArgumentException("An item with id '" + id + "' already exists");
         }
@@ -51,7 +51,7 @@ public class LibraryController {
         library.addItem(item);
     }
 
-    public void addMember(String type, String id, String name) {
+    public synchronized void addMember(String type, String id, String name) {
         if (library.getMembers().stream().anyMatch(m -> m.getMemberId().equals(id))) {
             throw new IllegalArgumentException("A member with id '" + id + "' already exists");
         }
@@ -60,7 +60,7 @@ public class LibraryController {
         library.addMember(member);
     }
 
-    public void borrow(String itemId, String memberId) throws ItemNotAvailableException {
+    public synchronized void borrow(String itemId, String memberId) throws ItemNotAvailableException {
         library.borrowItem(itemId, memberId);
         try {
             loanDAO.recordLoan(itemId, memberId);
@@ -70,7 +70,7 @@ public class LibraryController {
         }
     }
 
-    public void giveBack(String itemId) throws ItemNotAvailableException {
+    public synchronized void giveBack(String itemId) throws ItemNotAvailableException {
         library.returnItem(itemId);
         loanDAO.recordReturn(itemId);
     }
